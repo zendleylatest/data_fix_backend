@@ -295,6 +295,32 @@ async function getChatUsageOverview(req, res) {
       totalTokens: 0,
     };
 
+    // OpenAI usage split by feature (chat, coach, skin analysis, FAQ) and by app, plus the last 30 days.
+    const byType = await ChatUsage.aggregate([
+      {
+        $group: {
+          _id: { appSlug: { $ifNull: ["$appSlug", "face-nivo"] }, requestType: "$requestType" },
+          requests: { $sum: 1 },
+          promptTokens: { $sum: { $ifNull: ["$usage.promptTokens", 0] } },
+          completionTokens: { $sum: { $ifNull: ["$usage.completionTokens", 0] } },
+          totalTokens: { $sum: { $ifNull: ["$usage.totalTokens", 0] } },
+        },
+      },
+      { $sort: { totalTokens: -1 } },
+    ]);
+    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+    const daily = await ChatUsage.aggregate([
+      { $match: { createdAt: { $gte: since } } },
+      {
+        $group: {
+          _id: { day: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }, requestType: "$requestType" },
+          requests: { $sum: 1 },
+          totalTokens: { $sum: { $ifNull: ["$usage.totalTokens", 0] } },
+        },
+      },
+      { $sort: { "_id.day": 1 } },
+    ]);
+
     // Get top users by chat token usage
     const topChatUsers = await ChatUsage.aggregate([
       {
@@ -335,7 +361,13 @@ async function getChatUsageOverview(req, res) {
 
     return res.json({
       success: true,
-      summary,
+      summary: {
+        ...summary,
+        coachRequests: byType.filter((r) => r._id.requestType === "coach").reduce((n, r) => n + r.requests, 0),
+        skinAnalysisRequests: byType.filter((r) => r._id.requestType === "skin-analysis").reduce((n, r) => n + r.requests, 0),
+      },
+      byType: byType.map((r) => ({ appSlug: r._id.appSlug, requestType: r._id.requestType, requests: r.requests, promptTokens: r.promptTokens, completionTokens: r.completionTokens, totalTokens: r.totalTokens })),
+      daily: daily.map((r) => ({ day: r._id.day, requestType: r._id.requestType, requests: r.requests, totalTokens: r.totalTokens })),
       topUsers,
     });
   } catch (error) {

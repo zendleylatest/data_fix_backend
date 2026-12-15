@@ -19,6 +19,8 @@ const gameProgressRouter = require("./routes/gameProgressRoutes");
 const battleRouter = require("./routes/battleRoutes");
 const leaderboardRouter = require("./routes/leaderboardRoutes");
 const purchaseRouter = require("./routes/purchaseRoutes");
+const coachRouter = require("./routes/coachRoutes");
+const skinRouter = require("./routes/skinRoutes");
 const appleNotificationRouter = require("./routes/appleNotificationRoutes");
 const { ensureFirebaseAdmin } = require("./utils/firebaseAdminInit");
 const { startDailyReminderScheduler } = require("./services/dailyReminderService");
@@ -184,6 +186,8 @@ app.use("/api/game", gameProgressRouter);
 app.use("/api/battles", battleRouter);
 app.use("/api/leaderboard", leaderboardRouter);
 app.use("/api/purchases", purchaseRouter);
+app.use("/api/coach", coachRouter);
+app.use("/api/skin", skinRouter);
 app.use("/api/apple/notifications", appleNotificationRouter);
 // gsddhh
 app.use((req, res) => {

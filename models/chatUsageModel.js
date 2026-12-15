@@ -16,8 +16,14 @@ const chatUsageSchema = new mongoose.Schema(
     },
     requestType: {
       type: String,
-      enum: ["guest", "authenticated", "faq-chat"],
+      enum: ["guest", "authenticated", "faq-chat", "coach", "skin-analysis"],
       default: "authenticated",
+    },
+    // Which app made the call (the admin panel is shared by all apps).
+    appSlug: {
+      type: String,
+      default: "face-nivo",
+      index: true,
     },
     model: {
       type: String,

@@ -52,7 +52,7 @@ nano .env
 Add the required environment variables for the project, for example:
 
 ```ini
-PORT=5971
+PORT=5972
 OPENAI_API_KEY=your-openai-api-key
 ADMIN_TOKEN=your-admin-token
 ```
@@ -78,7 +78,7 @@ npm start
 Test it:
 
 ```bash
-curl http://127.0.0.1:5971/health
+curl http://127.0.0.1:5972/health
 ```
 
 If it works, stop the server with `Ctrl + C`.
@@ -94,7 +94,7 @@ sudo npm install -g pm2
 Start the application:
 
 ```bash
-pm2 start npm --name mathsprint-backend -- start
+pm2 start npm --name face_nivo_backend -- start
 ```
 
 Check:
@@ -137,7 +137,7 @@ sudo apt install -y nginx
 Create the configuration:
 
 ```bash
-sudo nano /etc/nginx/sites-available/mathsprint-backend
+sudo nano /etc/nginx/sites-available/face_nivo_backend
 ```
 
 Add:
@@ -147,10 +147,10 @@ server {
     listen 80;
     listen [::]:80;
 
-    server_name mathsprintbackend.oxmite.com;
+    server_name facenivobackend.oxmite.com;
 
     location / {
-        proxy_pass http://127.0.0.1:5971;
+        proxy_pass http://127.0.0.1:5972;
 
         proxy_http_version 1.1;
         proxy_set_header Host $host;
@@ -166,7 +166,7 @@ Save and exit.
 Enable the site:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/mathsprint-backend /etc/nginx/sites-enabled/mathsprint-backend
+sudo ln -s /etc/nginx/sites-available/face_nivo_backend /etc/nginx/sites-enabled/face_nivo_backend
 ```
 
 Test Nginx:
@@ -196,7 +196,7 @@ Create an **A record**:
 Verify:
 
 ```bash
-dig +short mathsprintbackend.oxmite.com
+dig +short facenivobackend.oxmite.com
 ```
 
 It should return your server IP.
@@ -214,7 +214,7 @@ sudo apt install -y certbot python3-certbot-nginx
 ## 12. Enable HTTPS
 
 ```bash
-sudo certbot --nginx -d mathsprintbackend.oxmite.com
+sudo certbot --nginx -d facenivobackend.oxmite.com
 ```
 
 Follow the prompts and select the option to redirect HTTP to HTTPS if asked.
@@ -224,7 +224,7 @@ Follow the prompts and select the option to redirect HTTP to HTTPS if asked.
 ## 13. Test HTTPS
 
 ```bash
-curl https://mathsprintbackend.oxmite.com/health
+curl https://facenivobackend.oxmite.com/health
 ```
 
 ---
