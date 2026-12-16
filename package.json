@@ -1,7 +1,7 @@
 {
-  "name": "mathsprint-backend",
+  "name": "datafix-backend",
   "version": "1.0.0",
-  "description": "MathSprint API (Express, MongoDB): user auth, one-time purchases, notifications",
+  "description": "DataFix API (Express, MongoDB): auth, subscriptions, notifications, admin",
   "main": "index.js",
   "scripts": {
     "start": "nodemon index.js",

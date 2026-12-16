@@ -13,7 +13,7 @@ const SWEEP_INTERVAL_MS = 60 * 1000;
 const CATCH_UP_MS = 60 * 60 * 1000;
 const PUSH_TTL_MS = 6 * 60 * 60 * 1000;
 const CHUNK_SIZE = 500;
-const ANDROID_PACKAGE = process.env.ANDROID_PACKAGE_NAME || "com.speckpro.facenivo.aiscan.skinanalysis.detector.app";
+const ANDROID_PACKAGE = process.env.ANDROID_PACKAGE_NAME || "com.speckpro.datafix.app";
 
 const INVALID_TOKEN_CODES = new Set([
   "messaging/registration-token-not-registered",
@@ -25,14 +25,14 @@ const INVALID_TOKEN_CODES = new Set([
 // hour in every country, so the wording must never name a time of day.
 const COPY = [
   [
-    { title: "Your daily challenge is ready 🧮", body: "A fresh Daily Challenge is waiting. Come and play!" },
-    { title: "Hello from MathSprint 🌼", body: "A few quick questions keep your skills sharp." },
-    { title: "A new math puzzle is here 🧩", body: "Today's Daily Challenge is waiting for you." },
+    { title: "Check your data balance 📶", body: "Add a quick reading to see how your plan is holding up." },
+    { title: "Hello from DataFix 👋", body: "A minute today keeps your mobile data on track." },
+    { title: "Is your data lasting? 🔍", body: "Review which apps used the most and fix the leaks." },
   ],
   [
-    { title: "Still time for today's challenge ⭐", body: "Play today's Daily Challenge when you are ready." },
-    { title: "Time for a quick break?", body: "A quick MathSprint round is waiting for you." },
-    { title: "Ready to sprint? 🚀", body: "Try today's Daily Challenge and beat your best." },
+    { title: "Still on budget? 💡", body: "See how many days your remaining data should last." },
+    { title: "Quick data check-in", body: "Update your usage and stay ahead of your limit." },
+    { title: "Save data today 🌱", body: "Try one fix from your DataFix plan." },
   ],
 ];
 

@@ -11,8 +11,8 @@
  */
 const jwt = require("jsonwebtoken");
 
-const PACKAGE = () => process.env.ANDROID_PACKAGE_NAME || "com.speckpro.facenivo.aiscan.skinanalysis.detector.app";
-const BUNDLE = () => process.env.APPLE_BUNDLE_ID || "com.speckpro.facenivo.aiscan.skinanalysis.detector.app";
+const PACKAGE = () => process.env.ANDROID_PACKAGE_NAME || "com.speckpro.datafix.app";
+const BUNDLE = () => process.env.APPLE_BUNDLE_ID || "com.speckpro.datafix.app";
 const GOOGLE_API = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications";
 
 function defaults() {

@@ -3,16 +3,16 @@ const User = require("../models/usersModel");
 const Purchase = require("../models/purchaseModel");
 const { verifyOneTimePurchase } = require("../services/storePurchaseVerification");
 
-const BUNDLE = () => process.env.APPLE_BUNDLE_ID || "com.speckpro.facenivo.aiscan.skinanalysis.detector.app";
+const BUNDLE = () => process.env.APPLE_BUNDLE_ID || "com.speckpro.datafix.app";
 
 /**
- * MathSprint one-time purchases: Apple tells us a transaction changed (refund,
+ * DataFix one-time purchases: Apple tells us a transaction changed (refund,
  * reversal, ...). The payload is only used to find the purchase; the new state
  * always comes from asking the App Store Server API again, so a forged or
  * replayed notification cannot revoke or grant anything.
  *
  * Returns "handled" (answer 200), "retry" (answer 500 so Apple resends) or
- * "unknown" (not a MathSprint purchase).
+ * "unknown" (not a DataFix purchase).
  */
 async function applyPurchaseNotification(notificationType, transaction, deps) {
   if (!transaction || (transaction.bundleId && transaction.bundleId !== BUNDLE())) {

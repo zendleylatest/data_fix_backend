@@ -1,6 +1,6 @@
 const ChatUsage = require("../models/chatUsageModel");
 
-const APP_SLUG = () => (process.env.APP_SLUG || "face-nivo").trim();
+const APP_SLUG = () => (process.env.APP_SLUG || "datafix").trim();
 
 /**
  * Stores one OpenAI call (tokens, model, feature, user) so the shared admin panel can show

@@ -94,7 +94,7 @@ sudo npm install -g pm2
 Start the application:
 
 ```bash
-pm2 start npm --name face_nivo_backend -- start
+pm2 start npm --name datafix_backend -- start
 ```
 
 Check:
@@ -137,7 +137,7 @@ sudo apt install -y nginx
 Create the configuration:
 
 ```bash
-sudo nano /etc/nginx/sites-available/face_nivo_backend
+sudo nano /etc/nginx/sites-available/datafix_backend
 ```
 
 Add:
@@ -147,7 +147,7 @@ server {
     listen 80;
     listen [::]:80;
 
-    server_name facenivobackend.oxmite.com;
+    server_name datafixbackend.oxmite.com;
 
     location / {
         proxy_pass http://127.0.0.1:5972;
@@ -166,7 +166,7 @@ Save and exit.
 Enable the site:
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/face_nivo_backend /etc/nginx/sites-enabled/face_nivo_backend
+sudo ln -s /etc/nginx/sites-available/datafix_backend /etc/nginx/sites-enabled/datafix_backend
 ```
 
 Test Nginx:
@@ -196,7 +196,7 @@ Create an **A record**:
 Verify:
 
 ```bash
-dig +short facenivobackend.oxmite.com
+dig +short datafixbackend.oxmite.com
 ```
 
 It should return your server IP.
@@ -214,7 +214,7 @@ sudo apt install -y certbot python3-certbot-nginx
 ## 12. Enable HTTPS
 
 ```bash
-sudo certbot --nginx -d facenivobackend.oxmite.com
+sudo certbot --nginx -d datafixbackend.oxmite.com
 ```
 
 Follow the prompts and select the option to redirect HTTP to HTTPS if asked.
@@ -224,7 +224,7 @@ Follow the prompts and select the option to redirect HTTP to HTTPS if asked.
 ## 13. Test HTTPS
 
 ```bash
-curl https://facenivobackend.oxmite.com/health
+curl https://datafixbackend.oxmite.com/health
 ```
 
 ---

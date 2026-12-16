@@ -11,7 +11,7 @@ const SEND_HOUR_END_LOCAL = 21;
 // A reminder is only useful today; don't let the push services deliver it
 // days later to a phone that was off.
 const PUSH_TTL_MS = 12 * 60 * 60 * 1000;
-const ANDROID_PACKAGE = process.env.ANDROID_PACKAGE_NAME || "com.speckpro.facenivo.aiscan.skinanalysis.detector.app";
+const ANDROID_PACKAGE = process.env.ANDROID_PACKAGE_NAME || "com.speckpro.datafix.app";
 const SWEEP_INTERVAL_MS = 10 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_DEBUG_DELAY_SECONDS = 10 * 60;

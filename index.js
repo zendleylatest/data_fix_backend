@@ -14,13 +14,8 @@ const adminPromoRouter = require("./routes/adminPromoRoutes");
 const chatRouter = require("./routes/chatRoutes");
 const faqRouter = require("./routes/faqRoutes");
 const knowledgeRouter = require("./routes/knowledgeRoutes");
-const lunaCycleRouter = require("./routes/lunaCycleRoutes");
-const gameProgressRouter = require("./routes/gameProgressRoutes");
-const battleRouter = require("./routes/battleRoutes");
-const leaderboardRouter = require("./routes/leaderboardRoutes");
-const purchaseRouter = require("./routes/purchaseRoutes");
-const coachRouter = require("./routes/coachRoutes");
-const skinRouter = require("./routes/skinRoutes");
+const datafixRouter = require("./routes/datafixRoutes");
+const speedTestRouter = require("./routes/speedTestRoutes");
 const appleNotificationRouter = require("./routes/appleNotificationRoutes");
 const { ensureFirebaseAdmin } = require("./utils/firebaseAdminInit");
 const { startDailyReminderScheduler } = require("./services/dailyReminderService");
@@ -63,6 +58,12 @@ const corsOptions = {
   optionsSuccessStatus: 204,
 };
 
+// Behind nginx / a load balancer: use the real client IP (speed-test budget, rate limits).
+app.set("trust proxy", 1);
+
+// Speed-test endpoints stream raw bytes: mounted before any body parser.
+app.use(speedTestRouter);
+
 app.use("/uploads", express.static("uploads"));
 app.use(
   cors(corsOptions)
@@ -81,9 +82,11 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/health", (req, res) => res.json({ ok: true, service: "datafix" }));
+
 app.get("/", (req, res) => {
   res.json({
-    service: "MathSprint",
+    service: "DataFix",
     endpoints: {
       auth: {
         signup: "POST /auth/signup",
@@ -123,39 +126,23 @@ app.get("/", (req, res) => {
       faq: {
         chat: "POST /api/faq/chat",
       },
+      speedTest: {
+        down: "GET /__down?bytes=N (or /api/speedtest/down), capped, N=0 is a health/latency ping",
+        up: "POST /__up (or /api/speedtest/up), capped, bytes counted and discarded",
+        ping: "GET /api/speedtest/ping",
+        config: "GET /api/speedtest/config",
+      },
+      datafix: {
+        config: "GET /api/datafix/config (versioned rules/announcement/caps, ETag)",
+        plan: "POST /api/datafix/plan (auth; AI wording for the rule-ranked areas, usage logged to admin)",
+        events: "POST /api/datafix/events (whitelisted funnel counters only)",
+        adminAnalytics: "GET /api/admin/datafix/analytics?days=30",
+        adminConfig: "GET/PUT /api/admin/datafix/config",
+      },
       knowledge: {
         list: "GET /api/knowledge",
         create: "POST /api/knowledge (X-Service-Key, X-Knowledge-Key, or admin Bearer token)",
         merged: "GET /api/knowledge/merged",
-      },
-      lunaCycle: {
-        getState: "GET /api/luna-cycle/state",
-        getInsights: "GET /api/luna-cycle/insights?range=30|90|180|365&language=en",
-        saveState: "PUT /api/luna-cycle/state",
-        deleteState: "DELETE /api/luna-cycle/state",
-      },
-      game: {
-        getProgress: "GET /api/game/progress (auth: guest or account)",
-        saveProgress: "PUT /api/game/progress (auth; merges when another device saved first)",
-        deleteProgress: "DELETE /api/game/progress (auth)",
-      },
-      battles: {
-        me: "POST /api/battles/me (auth; this player's card, friend code, rating, friends)",
-        play: "POST /api/battles/quick | rooms | rooms/join, then GET /api/battles/rooms/:id",
-        social: "POST /api/battles/friends, GET/POST /api/battles/invites",
-      },
-      purchases: {
-        verify: "POST /api/purchases/verify (auth account; checks a one-time purchase with the store)",
-        entitlements: "GET /api/purchases/entitlements (what you own + gems to credit)",
-        claim: "POST /api/purchases/claim (confirm gems were credited)",
-      },
-      leaderboard: {
-        submit: "POST /api/leaderboard/submit (auth; the server re-plays the run)",
-        board: "GET /api/leaderboard/board?board=classic|daily:<day>|time:<secs>:<day>|tour:<week>",
-        friendsBoard: "GET /api/leaderboard/friends-board?board=... (account)",
-        friends: "GET/POST /api/leaderboard/friends, DELETE /api/leaderboard/friends/:userId (account)",
-        tournamentPrize: "GET /api/leaderboard/tournament/prize?week=, POST /api/leaderboard/tournament/claim",
-        dailyPuzzle: "GET /api/game/daily/:day",
       },
       admin: {
         login: "POST /api/admin/auth/login",
@@ -181,13 +168,7 @@ app.use("/api/admin/app-promos", adminPromoRouter);
 app.use("/api/chat", chatRouter);
 app.use("/api/faq", faqRouter);
 app.use("/api/knowledge", knowledgeRouter);
-app.use("/api/luna-cycle", lunaCycleRouter);
-app.use("/api/game", gameProgressRouter);
-app.use("/api/battles", battleRouter);
-app.use("/api/leaderboard", leaderboardRouter);
-app.use("/api/purchases", purchaseRouter);
-app.use("/api/coach", coachRouter);
-app.use("/api/skin", skinRouter);
+app.use("/api/datafix", datafixRouter);
 app.use("/api/apple/notifications", appleNotificationRouter);
 // gsddhh
 app.use((req, res) => {

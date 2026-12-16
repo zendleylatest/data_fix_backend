@@ -5,7 +5,7 @@
 // service is involved — this speaks directly to Apple's JWKS endpoint.
 //
 // Required env vars:
-//   APPLE_BUNDLE_ID — your iOS bundle ID (e.g. com.speckpro.facenivo.aiscan.skinanalysis.detector.app)
+//   APPLE_BUNDLE_ID — your iOS bundle ID (e.g. com.speckpro.datafix.app)
 
 const crypto = require("crypto");
 const { methodConflict } = require("./authProviders");
@@ -99,7 +99,7 @@ async function appleAuthService({ identity_token, email, full_name }, User, setU
       .createHash("sha256")
       .update(appleUserId)
       .digest("hex")
-      .slice(0, 24)}@users.mathsprint.invalid`;
+      .slice(0, 24)}@users.datafix.invalid`;
 
   const userEmail = claims.email || email || fallbackEmail;
   const fullName = (full_name || "").trim();

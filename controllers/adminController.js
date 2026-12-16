@@ -299,7 +299,7 @@ async function getChatUsageOverview(req, res) {
     const byType = await ChatUsage.aggregate([
       {
         $group: {
-          _id: { appSlug: { $ifNull: ["$appSlug", "face-nivo"] }, requestType: "$requestType" },
+          _id: { appSlug: { $ifNull: ["$appSlug", "datafix"] }, requestType: "$requestType" },
           requests: { $sum: 1 },
           promptTokens: { $sum: { $ifNull: ["$usage.promptTokens", 0] } },
           completionTokens: { $sum: { $ifNull: ["$usage.completionTokens", 0] } },
@@ -365,6 +365,7 @@ async function getChatUsageOverview(req, res) {
         ...summary,
         coachRequests: byType.filter((r) => r._id.requestType === "coach").reduce((n, r) => n + r.requests, 0),
         skinAnalysisRequests: byType.filter((r) => r._id.requestType === "skin-analysis").reduce((n, r) => n + r.requests, 0),
+        datafixPlanRequests: byType.filter((r) => r._id.requestType === "datafix-plan").reduce((n, r) => n + r.requests, 0),
       },
       byType: byType.map((r) => ({ appSlug: r._id.appSlug, requestType: r._id.requestType, requests: r.requests, promptTokens: r.promptTokens, completionTokens: r.completionTokens, totalTokens: r.totalTokens })),
       daily: daily.map((r) => ({ day: r._id.day, requestType: r._id.requestType, requests: r.requests, totalTokens: r.totalTokens })),

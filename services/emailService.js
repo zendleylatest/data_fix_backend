@@ -30,7 +30,7 @@ function buildOtpEmailHtml({ title, preheader, otp, message }) {
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e4e1ec;box-shadow:0 18px 45px rgba(21,16,31,0.14);">
             <tr>
               <td style="background:#1A1440;padding:26px 28px;text-align:center;">
-                <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#FFC83D;font-weight:700;">MathSprint</div>
+                <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#FFC83D;font-weight:700;">DataFix</div>
                 <h1 style="margin:8px 0 0;font-size:24px;line-height:1.25;color:#ffffff;">${safeTitle}</h1>
               </td>
             </tr>
@@ -47,7 +47,7 @@ function buildOtpEmailHtml({ title, preheader, otp, message }) {
             <tr>
               <td style="padding:18px 28px 28px;text-align:center;">
                 <div style="height:1px;background:#e6eef7;margin-bottom:18px;"></div>
-                <p style="margin:0;font-size:12px;line-height:1.5;color:#7a7687;">This is an automated message from MathSprint.</p>
+                <p style="margin:0;font-size:12px;line-height:1.5;color:#7a7687;">This is an automated message from DataFix.</p>
               </td>
             </tr>
           </table>
@@ -59,7 +59,7 @@ function buildOtpEmailHtml({ title, preheader, otp, message }) {
 }
 
 function logOtp(email, otp, label = "OTP") {
-  console.log(`[mathsprint][otp] ${label} for ${email}: ${otp}`);
+  console.log(`[datafix][otp] ${label} for ${email}: ${otp}`);
 }
 
 async function sendOTPEmail(email, otp) {
@@ -69,7 +69,7 @@ async function sendOTPEmail(email, otp) {
   const pass = process.env.EMAIL_PASS;
   if (!user || !pass) {
     console.warn(
-      `[mathsprint] OTP not emailed (set EMAIL_USER + EMAIL_PASS in .env). OTP for ${email}: ${otp}`
+      `[datafix] OTP not emailed (set EMAIL_USER + EMAIL_PASS in .env). OTP for ${email}: ${otp}`
     );
     return;
   }
@@ -83,16 +83,16 @@ async function sendOTPEmail(email, otp) {
   });
 
   await transporter.sendMail({
-    from: `"MathSprint" <${user}>`,
+    from: `"DataFix" <${user}>`,
     to: email,
-    subject: "Verify your MathSprint email",
-    text: `Your MathSprint verification code is: ${otp}`,
+    subject: "Verify your DataFix email",
+    text: `Your DataFix verification code is: ${otp}`,
     html: buildOtpEmailHtml({
       title: "Verify your email",
-      preheader: `Your MathSprint verification code is ${otp}.`,
+      preheader: `Your DataFix verification code is ${otp}.`,
       otp,
       message:
-        "Use this one-time code to verify your email address and finish setting up your MathSprint account.",
+        "Use this one-time code to verify your email address and finish setting up your DataFix account.",
     }),
   });
 }
@@ -107,7 +107,7 @@ async function sendEmail(email, subject, text, options = {}) {
   const pass = process.env.EMAIL_PASS;
   if (!user || !pass) {
     console.warn(
-      `[mathsprint] Email skipped (set EMAIL_USER + EMAIL_PASS). To: ${email} | ${subject} | ${text}`
+      `[datafix] Email skipped (set EMAIL_USER + EMAIL_PASS). To: ${email} | ${subject} | ${text}`
     );
     return;
   }
@@ -120,7 +120,7 @@ async function sendEmail(email, subject, text, options = {}) {
   });
 
   await transporter.sendMail({
-    from: `"MathSprint" <${user}>`,
+    from: `"DataFix" <${user}>`,
     to: email,
     subject,
     text,
