@@ -118,6 +118,13 @@ const userSchema = new mongoose.Schema(
       default: "",
       trim: true,
     },
+    // Premium entitlement. Set by verified store purchases / Apple
+    // notifications, or by hand (isPro: true) for testing.
+    isPro: { type: Boolean, default: false, index: true },
+    subscriptionPlan: { type: String, default: "Free" },
+    // Store details: status, platform, productId, expiresAt, autoRenewing,
+    // isTrial, source, lastVerifiedAt, ...
+    subscription: { type: mongoose.Schema.Types.Mixed, default: () => ({}) },
     // Turned off in Settings to stop the twice-a-day reminder push.
     dailyReminders: { type: Boolean, default: true },
     deviceTokens: [

@@ -1,3 +1,5 @@
+  
+
 # Node.js Deployment — Clone, Run & HTTPS
 
 ## 1. SSH into the Server
@@ -52,7 +54,7 @@ nano .env
 Add the required environment variables for the project, for example:
 
 ```ini
-PORT=5972
+PORT=5973
 OPENAI_API_KEY=your-openai-api-key
 ADMIN_TOKEN=your-admin-token
 ```
@@ -78,7 +80,7 @@ npm start
 Test it:
 
 ```bash
-curl http://127.0.0.1:5972/health
+curl http://127.0.0.1:5973/health
 ```
 
 If it works, stop the server with `Ctrl + C`.
@@ -150,7 +152,7 @@ server {
     server_name datafixbackend.oxmite.com;
 
     location / {
-        proxy_pass http://127.0.0.1:5972;
+        proxy_pass http://127.0.0.1:5973;
 
         proxy_http_version 1.1;
         proxy_set_header Host $host;
